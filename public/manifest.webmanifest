@@ -1,0 +1,10 @@
+{
+  "name": "Solid Forge",
+  "short_name": "Solid Forge",
+  "description": "Parametric 3D CAD configurator with STEP export",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#2f3134",
+  "theme_color": "#2f3134",
+  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
