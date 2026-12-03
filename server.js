@@ -17,7 +17,6 @@ import Anthropic from '@anthropic-ai/sdk';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC = path.join(ROOT, 'public');
-const THREE = path.join(ROOT, 'node_modules', 'three');
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = process.env.HOST || '0.0.0.0';
 const MODEL = process.env.CLAUDE_MODEL || 'claude-opus-5-5';
@@ -70,7 +69,7 @@ async function serveFile(req, res, base, rel) {
   const etag = `"${st.size.toString(36)}-${st.mtimeMs.toString(36)}"`;
   const headers = {
     'content-type': TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream',
-    'cache-control': base === THREE ? 'public, max-age=31536000, immutable' : 'no-cache',
+    'cache-control': rel.startsWith('vendor' + path.sep) || rel.startsWith('vendor/') ? 'public, max-age=86400' : 'no-cache',
     etag, ...SECURITY_HEADERS
   };
   if (req.headers['if-none-match'] === etag) { res.writeHead(304, headers); res.end(); return true; }
@@ -174,9 +173,7 @@ const server = http.createServer(async (req, res) => {
     }
     if (p === '/healthz') return sendJSON(res, 200, { ok: true });
     if (req.method !== 'GET' && req.method !== 'HEAD') return sendJSON(res, 405, { error: 'method not allowed' });
-    const served = p.startsWith('/vendor/three/')
-      ? await serveFile(req, res, THREE, p.slice('/vendor/three/'.length))
-      : await serveFile(req, res, PUBLIC, p === '/' ? 'index.html' : p.slice(1));
+    const served = await serveFile(req, res, PUBLIC, p === '/' ? 'index.html' : p.slice(1));
     if (!served) sendJSON(res, 404, { error: 'not found' });
   } catch (e) {
     console.error(e);

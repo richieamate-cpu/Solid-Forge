@@ -649,7 +649,7 @@ function parseOut(t){const a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<a)ret
 const designJSON=()=>JSON.stringify({product:product?{family:product.family,code:(prodLive()||{}).code,custom:!!product.spec.custom}:null,params:ups,configs:cfg,parts:parts.map(p=>{const {errs,...q}=p;return p.type==='mesh'?{...q,note:'imported mesh'}:q})});
 $('#cf').addEventListener('submit',async e=>{e.preventDefault();if(busy){busy.abort();return}
  const text=$('#msg').value.trim();if(!text&&!atts.length)return;
- if(!sample){sys('The assistant is not configured on this server (set ANTHROPIC_API_KEY and restart). Manual modelling works without it.');return}
+ if(!sample){sys('The assistant needs the Solid Forge server with an Anthropic API key, so it is off on this copy. Everything else works without it.');return}
  const imgs=atts.filter(a=>a.kind==='image'),files=atts.filter(a=>a.kind==='text');
  if(imgs.length&&!imgOK){sys('Images are turned off on this server; describe the object instead.');return}
  msg('u',(text||'(attachments)')+(files.length?'\nFiles: '+files.map(f=>f.name).join(', '):''),imgs.map(i=>i.url));$('#msg').value='';atts=[];renderAtts();

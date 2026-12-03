@@ -5,7 +5,15 @@ user parameters and configurations, configure NCS acoustic products from the bui
 export STEP and STL. A Claude assistant can build or edit designs from a description, a photo or a sketch,
 and answers NCS product questions using the app's own selection engines.
 
-## Run it
+## Open it in a browser (no install)
+
+The app in `public/` is plain static files, so GitHub Pages can host it. The workflow in
+`.github/workflows/pages.yml` publishes it on every push to `main`. One-time setup: in the repository on
+GitHub, go to **Settings → Pages** and set **Source** to **GitHub Actions**. (On a free GitHub plan the
+repository must be public for Pages.) On Pages everything works except the Claude assistant, which needs
+the server below.
+
+## Run it with the assistant
 
 Requires Node.js 22 or later.
 
@@ -69,7 +77,7 @@ test/
   (`ncs_rect_select`, `ncs_louvre`, `ncs_build_design`, …), the tool runs in the browser against the
   app's own engines and the result goes back in the next turn. Requests use server-side refusal
   fallback, so a declined request is retried on a suitable fallback model in the same call.
-- **three.js** 0.147 is served from `node_modules`, so the app needs no CDN at runtime (fonts still
+- **three.js** 0.147 is bundled in `public/vendor/three`, so the app needs no CDN at runtime (fonts still
   come from Google Fonts and fall back to system fonts offline).
 
 ## Test
